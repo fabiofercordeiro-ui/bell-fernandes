@@ -1,0 +1,197 @@
+:root{
+  --bg:#ffeef6;
+  --text:#111;
+  --muted:#666;
+  --accent:#c2185b; /* dark pink accent for outlines/selection */
+  --btn-bg:#c2185b;
+  --btn-text:#fff;
+  font-family: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+
+.topbar{
+  display:flex;align-items:center;gap:16px;padding:14px 18px;border-bottom:1px solid #eee;background:transparent;
+}
+.topbar h1{font-size:18px;margin:0;font-weight:700}
+.hamburger{font-size:20px;background:none;border:1px solid transparent;padding:8px;border-radius:6px;cursor:pointer}
+
+.sidebar{position:fixed;left:0;top:0;height:100%;width:320px;background:#fafafa;border-right:1px solid #eee;z-index:60;padding:18px;overflow:auto;transition:transform .25s ease}
+.sidebar .sidebar-inner{
+  max-height:100vh;
+  overflow-y:auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom:36px;
+}
+.sidebar.hidden{transform:translateX(-110%)}
+
+.sidebar .close{background:none;border:0;font-size:20px;float:right;cursor:pointer}
+.sidebar nav{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.nav-link{background:#fff;border:1px solid #eee;padding:8px;border-radius:8px;text-align:left;cursor:pointer}
+
+.panel{margin-top:8px}
+.form-small input, .form-small label{display:block;width:100%;margin:6px 0;padding:8px;border:1px solid #e6e6e6;border-radius:8px}
+.form-small .btn{margin-top:8px}
+
+.main{display:grid;grid-template-columns:360px 1fr;gap:20px;padding:20px;align-items:start}
+.main.blurred{
+  filter: blur(6px);
+  transition: filter .2s ease;
+  pointer-events: none;
+  user-select: none;
+}
+@media (max-width:900px){.main{grid-template-columns:1fr;padding:12px}.sidebar{width:92vw}}
+
+/* login overlay styles */
+.login-overlay{
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.45);backdrop-filter: blur(6px);z-index:200;
+}
+.login-card{background:#fff;border:1px solid #eee;padding:18px;border-radius:12px;min-width:280px;box-shadow:0 8px 30px rgba(0,0,0,0.08);text-align:center}
+.login-card h2{margin:0 0 10px 0;font-size:18px}
+.login-card input{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e6e6;margin-top:6px}
+
+.calendar-card{background:#fff;border:1px solid #f0f0f0;padding:16px;border-radius:12px;position:relative}
+.decor{position:absolute;right:8px;top:6px;opacity:.8}
+.calendar-area h2{margin:0 0 12px 0}
+.calendar{max-width:320px}
+
+.workflow-card{background:#fff;border:1px solid #f0f0f0;padding:16px;border-radius:12px}
+.workflow-card h2{margin-top:0}
+.step{
+  margin-bottom:12px;
+  /* new: animated fade/slide for steps */
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .6s cubic-bezier(.2,.8,.2,1), transform .6s cubic-bezier(.2,.8,.2,1);
+  pointer-events: none;
+  max-height: 0;
+  overflow: hidden;
+}
+.step.is-visible{
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  max-height: 1200px; /* large enough to allow expansion */
+}
+/* ensure existing .hidden doesn't break step animations: when using .hidden with .step we keep layout but allow animation through is-visible toggles */
+.step.hidden{display: block;}
+.hidden{display:none}
+.services-grid{display:flex;flex-wrap:wrap;gap:8px}
+.service-card{border:1px solid #eee;padding:10px;border-radius:8px;min-width:140px;cursor:pointer}
+.service-card.selected{outline:2px solid var(--accent)}
+.times-grid{display:flex;flex-wrap:wrap;gap:8px}
+.time-slot{padding:8px 10px;border:1px solid #eee;border-radius:8px;cursor:pointer}
+.time-slot.past{opacity:0.45;cursor:not-allowed;text-decoration:line-through}
+.time-slot.booked{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.client-select{display:flex;flex-direction:column;gap:8px}
+.client-item{display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px;border:1px solid #eee;cursor:pointer}
+.client-item img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.client-search{margin-top:10px;padding:10px;border:1px solid #eee;border-radius:8px;background:#fff}
+.client-search input{width:100%;padding:8px;border:1px solid #e6e6e6;border-radius:8px;margin-bottom:8px}
+.client-search-results{display:flex;flex-direction:column;gap:6px;max-height:180px;overflow:auto}
+.client-search-item{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;border:1px solid #f0f0f0;cursor:pointer}
+.client-search-item img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.confirm-box{padding:10px;border:1px dashed #eee;border-radius:8px;margin-bottom:8px}
+
+.list{margin-top:8px}
+.list .item{padding:8px;border-bottom:1px solid #f5f5f5;display:flex;justify-content:space-between;align-items:center}
+.list .item .btn.small{padding:4px 6px;font-size:12px;border-radius:6px}
+.btn{background:var(--btn-bg);color:var(--btn-text);border:1px solid rgba(0,0,0,0.08);padding:8px 10px;border-radius:8px;cursor:pointer}
+.btn.primary{background:color-mix(in srgb, var(--btn-bg) 75%, black);color:var(--btn-text);border-color:rgba(0,0,0,0.12)}
+
+.back-next{display:flex;justify-content:space-between;margin-top:12px}
+
+/* simple footer spacing on mobile */
+@media (max-width:700px){
+  .topbar h1{font-size:16px}
+  .calendar{max-width:100%}
+}
+
+/* subtle focus */
+button:focus,input:focus{outline:3px solid rgba(0,0,0,0.06);outline-offset:2px}
+
+/* toast styles */
+.toast{
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  bottom: 24px;
+  background:#111;
+  color:#fff;
+  padding:12px 16px;
+  border-radius:10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  opacity:0;
+  transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1);
+  z-index:120;
+}
+.toast.show{
+  opacity:1;
+  transform: translateX(-50%) translateY(0);
+}
+.toast.hidden{display:none}
+
+.concluded-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:8px}
+.concluded-card{border:1px solid #eee;padding:12px;border-radius:10px;background:#fff;box-shadow:0 6px 14px rgba(0,0,0,0.04);display:flex;flex-direction:column;justify-content:space-between}
+.concluded-card .meta{font-size:13px;color:var(--muted);margin-top:8px}
+.concluded-card .actions{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}
+.concluded-card .title{font-weight:700}
+.note{font-size:13px;color:var(--muted);margin-top:8px;margin-bottom:6px}
+.note{font-weight:700;}
+
+#clientPhoto{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  padding:6px;
+  border:1px solid #e6e6e6;
+  background:#fff;
+  cursor:pointer;
+  object-fit:cover;
+}
+/* hide default filename text in some browsers (keeps button-looking circle) */
+#clientPhoto::-webkit-file-upload-button{visibility:hidden;padding:0;border:0}
+#clientPhoto::file-selector-button{visibility:hidden;padding:0;border:0}
+
+/* changed: make service upload button identical to client photo */
+#servicePhoto{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  padding:6px;
+  border:1px solid #e6e6e6;
+  background:#fff;
+  cursor:pointer;
+  object-fit:cover;
+}
+/* hide default filename text for service upload as well */
+#servicePhoto::-webkit-file-upload-button{visibility:hidden;padding:0;border:0}
+#servicePhoto::file-selector-button{visibility:hidden;padding:0;border:0}
+
+/* thumbnail inside service card */
+.service-card img{width:44px;height:44px;border-radius:50%;object-fit:cover;margin-bottom:8px;display:block}
+/* service list item thumbnail */
+.services-list-thumb{width:36px;height:36px;border-radius:50%;object-fit:cover;margin-right:8px}
+
+/* hide scrollbars but preserve scrolling */
+.sidebar .sidebar-inner,
+.client-search-results,
+.list {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+.sidebar .sidebar-inner::-webkit-scrollbar,
+.client-search-results::-webkit-scrollbar,
+.list::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.step#step1 .services-grid {
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 6px; /* espaço para scroll sem cortar conteúdo */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+.step#step1 .services-grid::-webkit-scrollbar { display: none; } /* Chrome/Safari */
